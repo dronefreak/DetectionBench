@@ -66,7 +66,7 @@ class BrackishAdapter(DatasetAdapter):
             "  year = {2019}\n"
             "}"
         ),
-        license="CC BY 4.0 -- see homepage before redistributing.",
+        license="CC BY-SA 4.0 -- share-alike; keep any mirror under CC BY-SA 4.0.",
     )
 
     def prepare_coco(self, raw_dir: Path, output_dir: Path) -> None:
