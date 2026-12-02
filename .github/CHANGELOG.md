@@ -30,6 +30,7 @@ and this project adheres to **Semantic Versioning**.
 * README dataset footnotes condensed; per-split counts live in `docs/datasets/<key>/`
 * README hero banner: HRSID tile replaced with a readable sample (re-encoded PNG, 7.9 MB → 5.4 MB)
 * `export.imgsz` defaults to `null`: ONNX export uses the checkpoint's training size (Ultralytics saved `imgsz`; RF-DETR `training_config.json`, else family default) instead of a fixed 640
+* Dataset licences re-checked against upstream (2026-12-02): ExDark is now non-commercial research use (authors' terms from 2026-10-01, BSD-3-Clause covers code only), Brackish is CC BY-SA 4.0 (was CC BY 4.0), SeaDronesSee adapter licence string corrected to CC0 1.0; every dataset config now carries a licence note
 
 ### Deprecated
 

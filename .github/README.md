@@ -55,10 +55,10 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 | Dataset | Primary Task | Domain | Classes | Images | License | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **DocLayNet** | Object Detection / Layout Analysis | Document | 11 | 80,863 | CDLA-Permissive-1.0 | [Hugging Face](https://huggingface.co/datasets/docling-project/DocLayNet-v1.2) |
-| **ExDark** | Object Detection | Low-light Robustness | 12 | 7,344 | BSD-3-Clause [^1] | [Hugging Face](https://huggingface.co/datasets/dronefreak/ExDark) |
+| **ExDark** | Object Detection | Low-light Robustness | 12 | 7,344 | Non-commercial research [^1] | [Hugging Face](https://huggingface.co/datasets/dronefreak/ExDark) |
 | **GWHD 2021** | Object Detection | Agriculture (Wheat Heads) | 1 | 6,515 | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/GWHD) |
 | **SeaDronesSee** | Object Detection / Tracking | Maritime UAV / Search & Rescue | 5 | 10,477 [^2] | CC0-1.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/SeaDronesSee) |
-| **Brackish Underwater** | Object Detection | Marine Animal Detection | 6 | 14,674 | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/Brackish) |
+| **Brackish Underwater** | Object Detection | Marine Animal Detection | 6 | 14,674 | CC BY-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/Brackish) |
 | **LISA Traffic Lights** | Object Detection | Autonomous Driving | 7 | 43,017 | CC BY-NC-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/LISA-Traffic-Lights) |
 | **VisDrone-DET** | Object Detection | Aerial / UAV Surveillance | 11 | 8,629 [^3] | CC BY-NC-SA 3.0 | [Hugging Face](https://huggingface.co/datasets/Voxel51/VisDrone2019-DET) |
 | **GC10-DET** | Object Detection | Industrial / Metallic Surface Defect | 10 | 2,300 [^4] | CC BY 4.0 | [GitHub](https://github.com/lvxiaoming2019/GC10-DET-Metallic-Surface-Defect-Datasets) |
@@ -80,7 +80,7 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 | **Animals Detection** | Object Detection | Wildlife / Biodiversity | 80 | 27,652 [^21] | Open Images CC BY (images 2.0 / annotations 4.0) [^21] | [Kaggle](https://www.kaggle.com/datasets/antoreepjana/animals-detection-images-dataset) |
 | **SSDD** | Object Detection | Maritime SAR / Ship Detection | 1 | 1,160 [^15] | Apache 2.0 [^15] | [Hugging Face](https://huggingface.co/datasets/dronefreak/SSDD) |
 
-[^1]: BSD-3-Clause license text, but the authors separately request non-commercial use.
+[^1]: Since 1 Oct 2026 the authors' terms allow non-commercial academic research use only; commercial use needs written permission, and the BSD-3-Clause `LICENSE` covers their code, not the data. The Hugging Face mirror predates the change and is offered for non-commercial research.
 [^2]: No public test-set labels; train + validation only, evaluated on validation.
 [^3]: Train + val + test-dev (6,471 / 548 / 1,610); test-challenge has no public ground truth.
 [^4]: No official split; seeded 80/10/10.
