@@ -7,6 +7,10 @@
 # the original in that directory -- the original uses a relative,
 # wrong-case `path:` that doesn't resolve on this filesystem).
 #
+# License: CC BY-NC-SA 4.0 (authors' Kaggle release) -- non-commercial,
+# share-alike. Mirrored on Hugging Face under the same license:
+# https://huggingface.co/datasets/dronefreak/LISA-Traffic-Lights
+#
 # `dataset_dir` (canonical COCO root, for RF-DETR) was generated directly
 # from the `box` YOLO variant via:
 #   detectionbench-convert-yolo-to-coco --input-dir "<box_dir>" --output-dir <coco_out> --dataset-yaml "<box_dir>/detectionbench_data.yaml"

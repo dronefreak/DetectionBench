@@ -7,6 +7,13 @@
 # the original in that directory -- the Roboflow-generated one uses a
 # relative `../train/images` pattern that resolves incorrectly).
 #
+# License: non-commercial academic research use only (authors' clarified
+# terms, effective 2026-10-01); commercial use needs written permission.
+# The repo's BSD-3-Clause LICENSE covers the code only, and the underlying
+# photos are third-party. Mirrored on Hugging Face (created before the
+# change) for non-commercial research:
+# https://huggingface.co/datasets/dronefreak/ExDark
+#
 # `dataset_dir` (canonical COCO root, for RF-DETR) was generated via:
 #   detectionbench-convert-yolo-to-coco --input-dir <yolo_dir> --output-dir <coco_out> --dataset-yaml <yolo_dir>/detectionbench_data.yaml
 # Verified 2026-08-03: train 5877 / valid 736 / test 734 images, categories

@@ -6,6 +6,10 @@
 #   detectionbench-prepare-coco --dataset doclaynet --raw-dir <raw> --output-dir <coco_out>
 #   detectionbench-convert-coco-to-yolo --input-dir <coco_out> --output-dir <yolo_out>   # writes <yolo_out>/data.yaml
 
+# License: CDLA-Permissive-1.0 (official DocLayNet LICENSE). Not mirrored
+# by this project; the upstream copy on Hugging Face is
+# https://huggingface.co/datasets/docling-project/DocLayNet-v1.2
+#
 # Stats: see ../../docs/datasets/doclaynet/README.md (class distribution,
 # split summary, box geometry).
 #
