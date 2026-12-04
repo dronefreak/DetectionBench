@@ -17,6 +17,7 @@ from detectionbench.datasets import (  # noqa: F401
     lisa,
     llvip,
     marida,
+    mobdrone,
     neudet,
     pklot,
     publaynet,

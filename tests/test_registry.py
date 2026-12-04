@@ -23,6 +23,7 @@ _KNOWN_KEYS = {
     "lisa",
     "llvip",
     "marida",
+    "mobdrone",
     "neudet",
     "pklot",
     "publaynet",
