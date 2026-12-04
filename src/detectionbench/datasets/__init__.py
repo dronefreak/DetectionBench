@@ -20,6 +20,7 @@ from detectionbench.datasets import (  # noqa: F401
     neudet,
     pklot,
     publaynet,
+    rareplanes,
     rdd2022,
     seadronessee,
     seaships,

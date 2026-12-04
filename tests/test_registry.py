@@ -26,6 +26,7 @@ _KNOWN_KEYS = {
     "neudet",
     "pklot",
     "publaynet",
+    "rareplanes",
     "rdd2022",
     "seadronessee",
     "seaships",
