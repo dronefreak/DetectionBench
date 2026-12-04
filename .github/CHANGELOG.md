@@ -20,6 +20,8 @@ and this project adheres to **Semantic Versioning**.
 * Dataset statistics pages embed `<key>_banner.jpg` when present (BDD100K, CeyMo, HRP4K, KITTI, PKLot)
 * CPU-only tests for `inference`, `benchmark`, `download_dataset` and `dataset_stats`
 * Tests for `export_onnx`, `prepare_coco` and the `detectionbench-train` dispatcher
+* HIT-UAV dataset adapter (`hituav`, thermal UAV detection, 4 classes, CC BY 4.0) with Hydra config, tests and stats page
+* RarePlanes dataset adapter (`rareplanes`, satellite aircraft detection, 7 role classes with per-aircraft attributes kept in COCO, CC BY-SA 4.0) with Hydra config, tests and stats page
 
 ### Changed
 
