@@ -10,6 +10,7 @@ from detectionbench.datasets import (  # noqa: F401
     exdark,
     gc10det,
     gwhd,
+    hituav,
     hrp4k,
     hrsid,
     kitti,

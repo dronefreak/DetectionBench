@@ -16,6 +16,7 @@ _KNOWN_KEYS = {
     "exdark",
     "gc10det",
     "gwhd",
+    "hituav",
     "hrp4k",
     "hrsid",
     "kitti",
