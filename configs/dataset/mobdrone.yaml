@@ -1,0 +1,31 @@
+# dataset/mobdrone.yaml
+# Hydra `dataset` config group entry for MOBDrone (man-overboard detection in
+# drone video frames over the sea, 10-60 m altitude).
+#
+# Converted from the official Zenodo release (record 5996890: images.zip +
+# annotations_5_custom_classes.json, extracted into one directory) via:
+#   detectionbench-prepare-coco --dataset mobdrone --raw-dir <MOBDrone_dir> --output-dir <coco_out>
+#   detectionbench-convert-coco-to-yolo --input-dir <coco_out> --output-dir <yolo_out>   # writes <yolo_out>/data.yaml
+# 5 classes (person, boat, surfboard, wood, life_buoy). Official split kept:
+# DJI_0804* frames = test, DJI_0915* = train; a seeded validation of whole
+# source videos is held out of train (see src/detectionbench/datasets/mobdrone.py).
+# Frames are every frame of 30 fps video (heavy near-duplication) and about a
+# quarter have no boxes (kept as background).
+#
+# License: CC BY 4.0 (Zenodo record metadata).
+#
+# Stats: see ../../docs/datasets/mobdrone/README.md (class distribution,
+# split summary, box geometry).
+#
+# !! MACHINE-LOCAL PATHS: `dataset_yaml` and `dataset_dir` below are absolute
+# !! paths on the original author's machine -- edit both to point at your own
+# !! converted copy before training/evaluating on this dataset.
+# !!   dataset_yaml -> Ultralytics YOLO `data.yaml` (used by YOLO / RT-DETR).
+# !!   dataset_dir  -> canonical COCO root (per-split `_annotations.coco.json`);
+# !!       used by RF-DETR ONLY. Produced by `detectionbench-prepare-coco`.
+name: mobdrone
+dataset_yaml: /home/neural_debugger/Downloads/datasets/ObjectDetectionDatasets/MOBDrone/yolo_dataset/data.yaml
+dataset_dir: /home/neural_debugger/Downloads/datasets/ObjectDetectionDatasets/MOBDrone/coco_dataset
+num_classes: 5
+
+eval_split: test

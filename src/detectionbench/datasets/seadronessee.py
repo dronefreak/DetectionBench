@@ -79,7 +79,7 @@ class SeaDronesSeeAdapter(DatasetAdapter):
             "  year={2022}\n"
             "}"
         ),
-        license="Custom research license -- see homepage before redistributing.",
+        license="CC0 1.0 (dataset; official GitHub README). Code is MIT.",
     )
 
     def prepare_coco(self, raw_dir: Path, output_dir: Path) -> None:

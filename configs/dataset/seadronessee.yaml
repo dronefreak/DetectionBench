@@ -11,6 +11,10 @@
 # dataset. data.yaml still lists a `test:` path for Ultralytics' schema,
 # but nothing populates it; don't evaluate against it.
 
+# License: CC0 1.0 for the dataset, MIT for the code (official GitHub
+# README). Mirrored on Hugging Face:
+# https://huggingface.co/datasets/dronefreak/SeaDronesSee
+#
 # Stats: see ../../docs/datasets/seadronessee/README.md (class distribution,
 # split summary, box geometry).
 #

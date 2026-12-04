@@ -55,11 +55,11 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 | Dataset | Primary Task | Domain | Classes | Images | License | Source |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **DocLayNet** | Object Detection / Layout Analysis | Document | 11 | 80,863 | CDLA-Permissive-1.0 | [Hugging Face](https://huggingface.co/datasets/docling-project/DocLayNet-v1.2) |
-| **ExDark** | Object Detection | Low-light Robustness | 12 | 7,344 | BSD-3-Clause [^1] | [Hugging Face](https://huggingface.co/datasets/dronefreak/ExDark) |
+| **ExDark** | Object Detection | Low-light Robustness | 12 | 7,344 | Non-commercial research [^1] | [Hugging Face](https://huggingface.co/datasets/dronefreak/ExDark) |
 | **GWHD 2021** | Object Detection | Agriculture (Wheat Heads) | 1 | 6,515 | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/GWHD) |
 | **SeaDronesSee** | Object Detection / Tracking | Maritime UAV / Search & Rescue | 5 | 10,477 [^2] | CC0-1.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/SeaDronesSee) |
-| **Brackish Underwater** | Object Detection | Marine Animal Detection | 6 | 14,674 | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/Brackish) |
-| **LISA Traffic Lights** | Object Detection | Autonomous Driving | 7 | 43,017 | CC BY-NC-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/LISA-Traffic-Lights) |
+| **Brackish Underwater** | Object Detection | Marine Animal Detection | 6 | 14,674 | CC BY-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/Brackish) |
+| **LISA Traffic Lights** | Object Detection | Autonomous Driving | 7 | 43,016 | CC BY-NC-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/LISA-Traffic-Lights) |
 | **VisDrone-DET** | Object Detection | Aerial / UAV Surveillance | 11 | 8,629 [^3] | CC BY-NC-SA 3.0 | [Hugging Face](https://huggingface.co/datasets/Voxel51/VisDrone2019-DET) |
 | **GC10-DET** | Object Detection | Industrial / Metallic Surface Defect | 10 | 2,300 [^4] | CC BY 4.0 | [GitHub](https://github.com/lvxiaoming2019/GC10-DET-Metallic-Surface-Defect-Datasets) |
 | **RDD2022** | Object Detection | Road Infrastructure / Pavement Damage | 4 | 38,385 [^5] | CC BY-SA 4.0 | [GitHub](https://github.com/sekilab/RoadDamageDetector) |
@@ -78,9 +78,12 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 | **MARIDA** | Object Detection | Remote Sensing / Marine Debris | 15 | 1,381 [^13] | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/MARIDA) |
 | **NEU-DET** | Object Detection | Industrial / Steel Surface Defect | 6 | 1,800 [^14] | Unclear [^14] | [Official site](http://faculty.neu.edu.cn/songkc/en/zdylm/263265/list/index.htm) |
 | **Animals Detection** | Object Detection | Wildlife / Biodiversity | 80 | 27,652 [^21] | Open Images CC BY (images 2.0 / annotations 4.0) [^21] | [Kaggle](https://www.kaggle.com/datasets/antoreepjana/animals-detection-images-dataset) |
+| **HIT-UAV** | Object Detection | Aerial / UAV Thermal Infrared | 4 | 2,898 [^22] | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/HIT-UAV) |
+| **RarePlanes** | Object Detection | Satellite / Aircraft Recognition | 7 | 8,525 [^23] | CC BY-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/RarePlanes) |
+| **MOBDrone** | Object Detection | Maritime UAV / Man-Overboard Rescue | 5 | 126,169 [^24] | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/MOBDrone) |
 | **SSDD** | Object Detection | Maritime SAR / Ship Detection | 1 | 1,160 [^15] | Apache 2.0 [^15] | [Hugging Face](https://huggingface.co/datasets/dronefreak/SSDD) |
 
-[^1]: BSD-3-Clause license text, but the authors separately request non-commercial use.
+[^1]: Since 1 Oct 2026 the authors' terms allow non-commercial academic research use only; commercial use needs written permission, and the BSD-3-Clause `LICENSE` covers their code, not the data. The Hugging Face mirror predates the change and is offered for non-commercial research.
 [^2]: No public test-set labels; train + validation only, evaluated on validation.
 [^3]: Train + val + test-dev (6,471 / 548 / 1,610); test-challenge has no public ground truth.
 [^4]: No official split; seeded 80/10/10.
@@ -101,6 +104,9 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 [^19]: No public test labels; uses the standard Chen et al. 2015 (3DOP) train/val split (3,712 / 3,769), with all metrics on val.
 [^20]: No official validation split; official test kept, seeded validation set carved from train. Not yet trained in DetectionBench.
 [^21]: 80-class Open Images subset: images CC BY 2.0, annotations CC BY 4.0 (the Kaggle re-upload mislabels it CC0). Duplicate photos across class folders are merged; seeded 15% validation slice from train. Not yet trained in DetectionBench.
+[^22]: Official train/val/test split kept; upstream's DontCare class (148 boxes) is dropped. The Zenodo v1.2 archive still ships the earlier CC0 text. Not yet trained in DetectionBench.
+[^23]: Real imagery only, as the official 512 px tiles. Classes are the aircraft role; other per-aircraft attributes are kept in the COCO files. Official test kept; seeded validation of whole scenes held out of train. Not yet trained in DetectionBench.
+[^24]: Every frame of 66 drone clips (30 fps). Official test split (`DJI_0804`) kept; seeded validation of whole source videos held out of train. Surfboard and life buoy occur only in the test split. One training frame is corrupt in the official zip and left out. Not yet trained in DetectionBench.
 
 Datasets without a mirror (UAVDT, DUO, LLVIP, SKU-110K, NEU-DET) download from their official links with `detectionbench-download-dataset --dataset <key>`. Per-split image and box counts are in each dataset's statistics report (below); split-construction details are in the adapter docstrings.
 

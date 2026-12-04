@@ -75,7 +75,10 @@ class ExDarkAdapter(DatasetAdapter):
             "  doi = {https://doi.org/10.1016/j.cviu.2018.10.010}\n"
             "}"
         ),
-        license="BSD-3-Clause -- see homepage before redistributing.",
+        license=(
+            "Non-commercial academic research use only (authors' terms from "
+            "2026-10-01); BSD-3-Clause covers the code only. See homepage."
+        ),
     )
 
     def prepare_coco(self, raw_dir: Path, output_dir: Path) -> None:

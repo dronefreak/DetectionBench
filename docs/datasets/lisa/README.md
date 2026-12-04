@@ -10,10 +10,10 @@ Computed from the canonical COCO layout produced by `detectionbench-prepare-coco
 
 | Split | Images | Instances | Instances / Image |
 | :--- | ---: | ---: | ---: |
-| train | 17,082 | 44,657 | 2.61 |
+| train | 17,081 | 44,657 | 2.61 |
 | valid | 3,454 | 7,169 | 2.08 |
 | test | 22,481 | 57,649 | 2.56 |
-| **Total** | **43,017** | **109,475** | **2.54** |
+| **Total** | **43,016** | **109,475** | **2.54** |
 
 ## Class Distribution
 

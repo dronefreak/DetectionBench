@@ -1,0 +1,32 @@
+# dataset/hituav.yaml
+# Hydra `dataset` config group entry for HIT-UAV (high-altitude infrared
+# thermal UAV detection).
+#
+# Converted from the official release (GitHub
+# suojiashun/HIT-UAV-Infrared-Thermal-Dataset, Zenodo doi:10.5281/zenodo.7633120,
+# v1.2) -- the axis-aligned `normal_json/{train,val,test}/` images plus
+# `normal_json/annotations/{train,val,test}.json` -- via:
+#   detectionbench-prepare-coco --dataset hituav --raw-dir <HIT-UAV_dir> --output-dir <coco_out>
+#   detectionbench-convert-coco-to-yolo --input-dir <coco_out> --output-dir <yolo_out>   # writes <yolo_out>/data.yaml
+# The official train/val/test split is kept as-is (2,029 / 290 / 579 images).
+# Upstream's DontCare category (148 boxes) is dropped, leaving 4 classes:
+# Person, Car, Bicycle, OtherVehicle (see src/detectionbench/datasets/hituav.py).
+#
+# License: CC BY 4.0 (official GitHub LICENSE since Feb 2024; the Zenodo v1.2
+# archive ships the earlier CC0 1.0 text).
+#
+# Stats: see ../../docs/datasets/hituav/README.md (class distribution,
+# split summary, box geometry).
+#
+# !! MACHINE-LOCAL PATHS: `dataset_yaml` and `dataset_dir` below are absolute
+# !! paths on the original author's machine -- edit both to point at your own
+# !! converted copy before training/evaluating on this dataset.
+# !!   dataset_yaml -> Ultralytics YOLO `data.yaml` (used by YOLO / RT-DETR).
+# !!   dataset_dir  -> canonical COCO root (per-split `_annotations.coco.json`);
+# !!       used by RF-DETR ONLY. Produced by `detectionbench-prepare-coco`.
+name: hituav
+dataset_yaml: /home/neural_debugger/Downloads/datasets/ObjectDetectionDatasets/HIT-UAV/yolo_dataset/data.yaml
+dataset_dir: /home/neural_debugger/Downloads/datasets/ObjectDetectionDatasets/HIT-UAV/coco_dataset
+num_classes: 4
+
+eval_split: test

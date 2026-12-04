@@ -6,6 +6,9 @@
 #   detectionbench-prepare-coco --dataset gwhd --raw-dir <raw> --output-dir <coco_out>
 #   detectionbench-convert-coco-to-yolo --input-dir <coco_out> --output-dir <yolo_out>   # writes <yolo_out>/data.yaml
 
+# License: CC BY 4.0 (Zenodo record doi:10.5281/zenodo.5092309). Mirrored
+# on Hugging Face: https://huggingface.co/datasets/dronefreak/GWHD
+#
 # Stats: see ../../docs/datasets/gwhd/README.md (class distribution,
 # split summary, box geometry).
 #
