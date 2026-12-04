@@ -95,6 +95,21 @@ def test_prepare_coco_split_is_deterministic(tmp_path: Path) -> None:
     assert a == b
 
 
+def test_prepare_coco_skips_frames_missing_on_disk(tmp_path: Path) -> None:
+    raw = _raw(tmp_path)
+    (raw / "images" / "DJI_0804_0001_20m_1_000001.PNG").unlink()
+    out = tmp_path / "canonical"
+    MOBDroneAdapter().prepare_coco(raw, out)
+
+    test = json.loads((out / "test" / "_annotations.coco.json").read_text())
+    names = {im["file_name"] for im in test["images"]}
+    assert "DJI_0804_0001_20m_1_000001.PNG" not in names
+    assert len(names) == 5
+    ids = {im["id"] for im in test["images"]}
+    assert all(a["image_id"] in ids for a in test["annotations"])
+    assert len(test["annotations"]) == 3
+
+
 def test_prepare_coco_missing_annotations_raises(tmp_path: Path) -> None:
     (tmp_path / "images").mkdir()
     with pytest.raises(FileNotFoundError, match="annotations_5_custom_classes"):

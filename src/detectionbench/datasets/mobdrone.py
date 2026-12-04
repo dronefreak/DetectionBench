@@ -18,6 +18,9 @@ until they cover ``_VAL_FRACTION`` of its frames. Neighbouring frames are
 near-duplicates, so splitting by frame would leak.
 
 Frames without any box (about a quarter) are kept as background images.
+One annotated training frame, ``DJI_0915_0024_60m_1_000453.PNG``, is corrupt
+inside the Zenodo zip (its stored bytes fail the archive's CRC-32), so frames
+whose image file is missing are skipped with a warning, boxes included.
 Each box keeps the upstream CVAT attributes (``track_id``, ``keyframe``:
 manually drawn vs interpolated, ``occluded``) under ``attributes``.
 
@@ -156,6 +159,9 @@ def _write_split(
 
     images: list[dict[str, Any]] = []
     for im in sorted(split_images, key=lambda i: i["file_name"]):
+        if not (image_dir / im["file_name"]).is_file():
+            print(f"[{split_output_dir.name}] skipping missing image {im['file_name']}")
+            continue
         link_image(image_dir / im["file_name"], split_output_dir / im["file_name"])
         images.append(
             {
