@@ -19,6 +19,7 @@ from detectionbench.datasets import (  # noqa: F401
     marida,
     mobdrone,
     neudet,
+    noaaseals,
     pklot,
     publaynet,
     rareplanes,

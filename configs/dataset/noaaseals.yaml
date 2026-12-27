@@ -1,0 +1,31 @@
+# dataset/noaaseals.yaml
+# Hydra `dataset` config group entry for NOAA Arctic Seals 2019 (ice seals in
+# aerial RGB survey images over sea ice off Kotzebue, Alaska).
+#
+# Converted from LILA BC (gs://public-datasets-lila/noaa-kotz: the detections
+# CSV plus the RGB images it references, bucket layout kept) via:
+#   detectionbench-prepare-coco --dataset noaaseals --raw-dir <noaa_dir> --output-dir <coco_out>
+#   detectionbench-convert-coco-to-yolo --input-dir <coco_out> --output-dir <yolo_out>   # writes <yolo_out>/data.yaml
+# 6 classes (ringed_seal, bearded_seal, unknown_seal, ringed_pup, bearded_pup,
+# unknown_pup). Only the 4,113 RGB images with seals are used (6576x4384); no
+# official split, so the split is by flight: train = fl04 + fl06,
+# valid = fl05, test = fl07 (see src/detectionbench/datasets/noaaseals.py).
+# Seals are small (median box ~52 px), so training needs tiling or a large imgsz.
+#
+# License: CDLA-Permissive-1.0 (LILA BC dataset page).
+#
+# Stats: see ../../docs/datasets/noaaseals/README.md (class distribution,
+# split summary, box geometry).
+#
+# !! MACHINE-LOCAL PATHS: `dataset_yaml` and `dataset_dir` below are absolute
+# !! paths on the original author's machine -- edit both to point at your own
+# !! converted copy before training/evaluating on this dataset.
+# !!   dataset_yaml -> Ultralytics YOLO `data.yaml` (used by YOLO / RT-DETR).
+# !!   dataset_dir  -> canonical COCO root (per-split `_annotations.coco.json`);
+# !!       used by RF-DETR ONLY. Produced by `detectionbench-prepare-coco`.
+name: noaaseals
+dataset_yaml: /home/neural_debugger/Downloads/datasets/ObjectDetectionDatasets/NOAA-Arctic-Seals-2019/yolo_dataset/data.yaml
+dataset_dir: /home/neural_debugger/Downloads/datasets/ObjectDetectionDatasets/NOAA-Arctic-Seals-2019/coco_dataset
+num_classes: 6
+
+eval_split: test

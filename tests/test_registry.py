@@ -25,6 +25,7 @@ _KNOWN_KEYS = {
     "marida",
     "mobdrone",
     "neudet",
+    "noaaseals",
     "pklot",
     "publaynet",
     "rareplanes",
