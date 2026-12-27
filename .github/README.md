@@ -81,6 +81,7 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 | **HIT-UAV** | Object Detection | Aerial / UAV Thermal Infrared | 4 | 2,898 [^22] | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/HIT-UAV) |
 | **RarePlanes** | Object Detection | Satellite / Aircraft Recognition | 7 | 8,525 [^23] | CC BY-SA 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/RarePlanes) |
 | **MOBDrone** | Object Detection | Maritime UAV / Man-Overboard Rescue | 5 | 126,169 [^24] | CC BY 4.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/MOBDrone) |
+| **NOAA Arctic Seals 2019** | Object Detection | Aerial Wildlife / Ice Seals | 6 | 4,113 [^25] | CDLA-Permissive-1.0 | [Hugging Face](https://huggingface.co/datasets/dronefreak/NOAA-Arctic-Seals-2019) |
 | **SSDD** | Object Detection | Maritime SAR / Ship Detection | 1 | 1,160 [^15] | Apache 2.0 [^15] | [Hugging Face](https://huggingface.co/datasets/dronefreak/SSDD) |
 
 [^1]: Since 1 Oct 2026 the authors' terms allow non-commercial academic research use only; commercial use needs written permission, and the BSD-3-Clause `LICENSE` covers their code, not the data. The Hugging Face mirror predates the change and is offered for non-commercial research.
@@ -107,6 +108,7 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 [^22]: Official train/val/test split kept; upstream's DontCare class (148 boxes) is dropped. The Zenodo v1.2 archive still ships the earlier CC0 text. Not yet trained in DetectionBench.
 [^23]: Real imagery only, as the official 512 px tiles. Classes are the aircraft role; other per-aircraft attributes are kept in the COCO files. Official test kept; seeded validation of whole scenes held out of train. Not yet trained in DetectionBench.
 [^24]: Every frame of 66 drone clips (30 fps). Official test split (`DJI_0804`) kept; seeded validation of whole source videos held out of train. Surfboard and life buoy occur only in the test split. One training frame is corrupt in the official zip and left out. Not yet trained in DetectionBench.
+[^25]: Only the colour images (6576×4384) that contain seals; thermal images and empty frames are left out. No official split: train = flights fl04 + fl06, valid = fl05, test = fl07. Seals are about 50 px wide, so training needs tiling or a large input size. `bearded_pup` has 7 boxes, all in train. Not yet trained in DetectionBench.
 
 Datasets without a mirror (UAVDT, DUO, LLVIP, SKU-110K, NEU-DET) download from their official links with `detectionbench-download-dataset --dataset <key>`. Per-split image and box counts are in each dataset's statistics report (below); split-construction details are in the adapter docstrings.
 
