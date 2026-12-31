@@ -205,3 +205,45 @@ def test_rfdetr_loader_maps_val_to_canonical_valid_dir(
     _, names = evaluate_rfdetr.load_detection_dataset(tmp_path, "val")
     assert seen["dir"] == str(split_dir)
     assert names == {0: "boat"}
+
+
+def test_rfdetr_loader_skips_outline_masks_and_keeps_the_annotation_file(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from detectionbench.scripts import evaluate_rfdetr
+
+    split_dir = tmp_path / "test"
+    split_dir.mkdir()
+    annotation_path = split_dir / "_annotations.coco.json"
+    outline = [[2, 3, 12, 3, 12, 23, 2, 23]]
+    annotation_path.write_text(
+        json.dumps(
+            {
+                "images": [{"id": 1, "file_name": "a.png", "width": 64, "height": 48}],
+                "annotations": [
+                    {
+                        "id": 1,
+                        "image_id": 1,
+                        "category_id": 0,
+                        "bbox": [2, 3, 10, 20],
+                        "area": 200,
+                        "iscrowd": 0,
+                        "segmentation": outline,
+                    }
+                ],
+                "categories": [{"id": 0, "name": "table"}],
+            }
+        )
+    )
+    before = annotation_path.read_bytes()
+
+    dataset, names = evaluate_rfdetr.load_detection_dataset(tmp_path, "test")
+
+    (detections,) = dataset.annotations.values()
+    assert detections.mask is None
+    assert detections.xyxy.tolist() == [[2, 3, 12, 23]]
+    assert detections.class_id.tolist() == [0]
+    assert names == {0: "table"}
+    assert annotation_path.read_bytes() == before

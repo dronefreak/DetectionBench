@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import gc
 import json
+import tempfile
 import time
 import weakref
 from pathlib import Path
@@ -133,12 +134,29 @@ def load_detection_dataset(dataset_dir: Path, split: str) -> tuple[Any, dict[int
     if not annotation_path.exists():
         raise FileNotFoundError(f"COCO annotation file not found: {annotation_path}")
 
-    dataset = sv.DetectionDataset.from_coco(
-        images_directory_path=str(split_dir),
-        annotations_path=str(annotation_path),
-    )
-    categories = json.loads(annotation_path.read_text(encoding="utf-8"))["categories"]
-    ordered_categories = sorted(categories, key=lambda category: category["id"])
+    coco = json.loads(annotation_path.read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        # Supervision decodes every outline into a full-page mask (~69 GB for the
+        # DocLayNet test split) and has no switch for it. Only boxes are scored,
+        # so load from a temporary copy without outlines; the original is untouched.
+        if any(annotation.get("segmentation") for annotation in coco["annotations"]):
+            boxes_only = [
+                {
+                    key: value
+                    for key, value in annotation.items()
+                    if key != "segmentation"
+                }
+                for annotation in coco["annotations"]
+            ]
+            annotation_path = Path(tmp_dir) / COCO_ANNOTATION_FILE
+            annotation_path.write_text(
+                json.dumps({**coco, "annotations": boxes_only}), encoding="utf-8"
+            )
+        dataset = sv.DetectionDataset.from_coco(
+            images_directory_path=str(split_dir),
+            annotations_path=str(annotation_path),
+        )
+    ordered_categories = sorted(coco["categories"], key=lambda category: category["id"])
     class_name_by_id = {
         int(category["id"]): str(category["name"]) for category in ordered_categories
     }

@@ -59,6 +59,7 @@ and this project adheres to **Semantic Versioning**.
 * README Source links pointed at the untracked `dataset_cards/` directory (404 on GitHub)
 * `detectionbench-train --config-name <x>_rfdetr` without `model.name=` (as the config headers document) was sent to the YOLO trainer; `+`/`++`-prefixed and quoted `model.name` overrides were too
 * ONNX export exported KITTI/BDD100K YOLO models (trained at 1280/960) at 640, and rejected RF-DETR alias names (`nano`, `rfdetr_small`)
+* RF-DETR scoring turned every COCO outline into a full-page mask (about 69 GB for the DocLayNet test split) although only boxes are scored; outlines are now skipped in memory
 
 ### Security
 
