@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Shared training queue: every free GPU takes the next job from the list.
 #   bash gpu_queue.sh prep      download and convert the data (no GPU needed)
-#   bash gpu_queue.sh run 0     keep GPU 0 busy until the deadline
+#   bash gpu_queue.sh run 0     keep GPU 0 busy until the list is empty
 #   bash gpu_queue.sh status    show what is done, running and waiting
+#   bash gpu_queue.sh fixrdd    get the corrected RDD2022 labels and release its jobs
 # Stopped or crashed? Start the same "run" again: it resumes the unfinished job.
+# Words in $CMD, $N_* and $C_* are split on purpose.
+# shellcheck disable=SC1010,SC1091,SC2046,SC2086,SC2155,SC2206
 set -uo pipefail
 REPO=${REPO:-$HOME/projects/DetectionBench}
 DATA=${DATA:-$HOME/datasets}
 OUT=${OUT:-experiments}
-DEADLINE=${DEADLINE:-2027-01-03 20:00} # a job only starts if it can finish before this
+DEADLINE=${DEADLINE:-2099-01-01} # no time limit by default
 POLL=${POLL:-60}
 Q=${Q:-$REPO/experiments/queue}
 
@@ -30,9 +33,13 @@ rdd2022_sgd/yolov8s                 | 4   | rdd2022/yolo      | yolo epochs=50 p
 rdd2022_sgd/yolov8n                 | 4   | rdd2022/yolo      | yolo epochs=50 patience=10 batch_size=16 imgsz=640
 exdark_704/rfdetr-large             | 2.5 | exdark/coco       | rfdetr 704 test epochs=20 early_stopping_patience=8 batch_size=8 grad_accum_steps=2
 rdd2022_704/rfdetr-large            | 13  | rdd2022/coco      | rfdetr 704 test epochs=24 early_stopping_patience=8 batch_size=8 grad_accum_steps=2
-visdrone_1024/rfdetr-medium         | 11  | visdrone/coco     | rfdetr 1024 test epochs=50 early_stopping_patience=15 batch_size=6 grad_accum_steps=4
 rdd2022_sgd/yolo11n                 | 4   | rdd2022/yolo      | yolo epochs=50 patience=10 batch_size=16 imgsz=640
 rdd2022_sgd/yolo26n                 | 4   | rdd2022/yolo      | yolo epochs=50 patience=10 batch_size=16 imgsz=640
+rdd2022_fixed/yolo11x               | 10.5 | rdd2022/yolo     | yolo epochs=50 patience=10 batch_size=16 imgsz=640
+rdd2022_fixed/rfdetr-medium         | 11.5 | rdd2022/coco     | rfdetr 576 test epochs=30 early_stopping_patience=8 batch_size=8 grad_accum_steps=3
+rdd2022_fixed/rfdetr-small          | 9.5 | rdd2022/coco      | rfdetr 512 test epochs=30 early_stopping_patience=8 batch_size=8 grad_accum_steps=3
+rdd2022_fixed/rfdetr-nano           | 6   | rdd2022/coco      | rfdetr 384 test epochs=30 early_stopping_patience=8 batch_size=8 grad_accum_steps=3
+visdrone_1024/rfdetr-medium         | 11  | visdrone/coco     | rfdetr 1024 test epochs=50 early_stopping_patience=15 batch_size=6 grad_accum_steps=4
 kitti_sgd/yolo26s                   | 4   | kitti/yolo        | yolo epochs=60 patience=20 batch_size=6 imgsz=1280
 kitti_sgd/yolov8m                   | 5   | kitti/yolo        | yolo epochs=60 patience=20 batch_size=6 imgsz=1280
 '
@@ -136,9 +143,11 @@ run() {
 	export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$gpu
 	exec 9>"$Q/gpu$gpu.lock"
 	flock -n 9 || {
-		echo "GPU $gpu already has a queue running"
-		exit 1
+		echo "$(date '+%a %H:%M') GPU $gpu already has a queue running, this one takes over when it ends"
+		flock 9
 	}
+	grep -lsx parked "$Q"/*.failed | xargs -r rm -f # extras that fixrdd moved to the end
+	echo "$(date '+%a %H:%M') GPU $gpu: checking that it is free, the first job starts in about $((2 * POLL / 60)) min"
 	while :; do
 		until gpu_free "$gpu"; do
 			[ "$told" = busy ] || echo "$(date '+%a %H:%M') GPU $gpu is busy, waiting for it to finish"
@@ -279,10 +288,33 @@ prep() {
 	echo "prep finished"
 }
 
+fixrdd() { # labels from before 2027-01-01 had "other corruption" in the pothole class
+	local d=$DATA/rdd2022 n j
+	rm -f "$d"/*.ready
+	until git -C "$d/hf" fetch -q --depth 1 origin main && git -C "$d/hf" checkout -q FETCH_HEAD -- data/labels; do
+		echo "interrupted, retrying in 60 s"
+		sleep 60
+	done
+	n=$(find "$d/hf/data/labels" -name '*.txt' -exec grep -h '^3 ' {} + | wc -l)
+	echo "potholes: $n (expected 6544)"
+	[ "$n" = ${N_POT:-6544} ] || {
+		echo "WRONG COUNT, the RDD2022 jobs stay on hold"
+		return 1
+	}
+	find "$d/hf/data" -name '*.cache' -delete
+	rm -rf "$d/coco" # built from the old labels; its images are links to hf/
+	for j in visdrone_1024/rfdetr-medium kitti_sgd/yolo26s kitti_sgd/yolov8m; do
+		[ "$(state $j)" != waiting ] || echo parked >"$Q/$(id $j).failed"
+	done
+	get rdd2022 RDD2022 ${N_RDD:-train:26869 valid:5758 test:5758} && coco rdd2022 ${C_RDD:-train:26869 valid:5758 test:5758} &&
+		echo "RDD2022 is fixed, its jobs are released"
+}
+
 cd "$REPO" && source .venv/bin/activate && unset PYTHONPATH && mkdir -p "$Q" || exit 1
 case ${1:-} in
 prep) prep ;;
 run) run "${2:?give the GPU number}" ;;
 status) status ;;
-*) sed -n 2,6p "$0" ;;
+fixrdd) fixrdd ;;
+*) sed -n 2,7p "$0" ;;
 esac
