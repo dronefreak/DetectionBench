@@ -14,7 +14,7 @@ def _write_rdd_split(raw_dir: Path) -> None:
         (raw_dir / split / "labels").mkdir(parents=True)
         img_path = raw_dir / split / "images" / "Japan_000001.jpg"
         Image.new("RGB", (200, 100), color="white").save(img_path)
-        # 3 valid boxes (classes 0,1,3) + one class-4 line that must be dropped
+        # cracks (0, 1), "other corruption" (3, must be dropped) and a pothole (4)
         (raw_dir / split / "labels" / "Japan_000001.txt").write_text(
             "0 0.5 0.5 0.2 0.4\n"
             "1 0.25 0.25 0.1 0.1\n"
@@ -23,7 +23,7 @@ def _write_rdd_split(raw_dir: Path) -> None:
         )
 
 
-def test_prepare_coco_maps_four_classes_and_drops_class_four(tmp_path: Path) -> None:
+def test_prepare_coco_maps_potholes_and_drops_other_corruption(tmp_path: Path) -> None:
     raw_dir = tmp_path / "RDD_SPLIT"
     output_dir = tmp_path / "canonical"
     _write_rdd_split(raw_dir)
@@ -44,9 +44,9 @@ def test_prepare_coco_maps_four_classes_and_drops_class_four(tmp_path: Path) -> 
             "pothole",
         ]
         assert len(payload["images"]) == 1
-        # class-4 line dropped -> 3 boxes, all category_id in 0..3
-        assert len(payload["annotations"]) == 3
-        assert {a["category_id"] for a in payload["annotations"]} == {0, 1, 3}
+        # source id 3 is dropped, source id 4 becomes pothole (category 3)
+        assert [a["category_id"] for a in payload["annotations"]] == [0, 1, 3]
+        assert payload["annotations"][2]["bbox"] == [50.0, 25.0, 100.0, 50.0]
         assert (output_dir / split / "Japan_000001.jpg").exists()
 
 

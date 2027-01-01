@@ -6,10 +6,11 @@
 #   detectionbench-prepare-coco --dataset rdd2022 --raw-dir <RDD_SPLIT> --output-dir <coco_out>
 #   detectionbench-convert-coco-to-yolo --input-dir <coco_out> --output-dir <yolo_out>   # writes <yolo_out>/data.yaml
 #
-# The source RDD_SPLIT labels carry a 5th class id (4, an "other" / D50
-# bucket, ~6.5k boxes); the adapter DROPS it to the 4-class CRDDC2022
-# taxonomy -- 0 longitudinal_crack, 1 transverse_crack, 2 alligator_crack,
-# 3 pothole (see src/detectionbench/datasets/rdd2022.py).
+# The source RDD_SPLIT labels have 5 class ids: 3 is "other corruption"
+# (faded markings, manhole covers, repairs) and 4 is D40, the potholes. The
+# adapter DROPS source id 3 and maps source id 4 to 3, which gives the 4-class
+# CRDDC2022 taxonomy -- 0 longitudinal_crack, 1 transverse_crack,
+# 2 alligator_crack, 3 pothole (see src/detectionbench/datasets/rdd2022.py).
 #
 # License: CC BY-SA 4.0 (share-alike) -- keep any mirror under CC BY-SA 4.0.
 #

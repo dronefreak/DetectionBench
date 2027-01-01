@@ -47,6 +47,7 @@ and this project adheres to **Semantic Versioning**.
 
 ### Fixed
 
+* RDD2022 adapter labelled "other corruption" boxes as `pothole` and dropped the real D40 potholes; source id 4 is now `pothole` (6,544 boxes) and source id 3 is dropped. Models trained on the old labels must be retrained
 * YOLO training printed the whole model config as the results-table title
 * `rfdetr_evaluate.yaml` ignored `dataset.eval_split`; RF-DETR eval now maps `val` to the canonical `valid/` dir (SeaDronesSee)
 * `detectionbench-convert-coco-to-yolo` warns on missing images and writes `data.yaml` via `yaml.safe_dump`

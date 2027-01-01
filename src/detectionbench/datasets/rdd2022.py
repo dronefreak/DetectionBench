@@ -15,10 +15,11 @@ adapter converts that straight into the canonical COCO layout.
 **Class taxonomy.** The CRDDC2022 challenge scores four damage types --
 D00/D10/D20/D40 -> ``longitudinal_crack`` / ``transverse_crack`` /
 ``alligator_crack`` / ``pothole`` (ids 0-3 here). The source ``RDD_SPLIT``
-labels also carry a 5th id (``4``, an "other" / D50-style bucket, ~6.5k
-boxes); those are **dropped** during conversion to keep the 4-class
-taxonomy the project standardizes on. The per-split count of dropped
-boxes is printed as ``skipped invalid boxes``.
+labels use a different order: id ``3`` is "other corruption" (faded road
+markings, manhole covers, repairs; ~10.7k boxes) and id ``4`` is the D40
+pothole class (6,544 boxes, the number in the RDD2022 paper). Source id 4
+therefore becomes ``pothole`` and source id 3 is **dropped**. The per-split
+count of dropped boxes is printed as ``skipped boxes``.
 
 License: RDD2022 images are **CC BY-SA 4.0**. Any redistribution (a
 Hugging Face mirror included) must stay under CC BY-SA 4.0 and attribute
@@ -54,6 +55,10 @@ _CLASSES = [
     "alligator_crack",
     "pothole",
 ]
+
+# RDD_SPLIT class id -> index in _CLASSES. Source id 3 ("other corruption") is
+# left out on purpose: the CRDDC2022 challenge does not score it.
+_SOURCE_CLASS_IDS = {"0": 0, "1": 1, "2": 2, "4": 3}
 
 # RDD_SPLIT's split dir names -> canonical roboflow-style split names.
 _SPLIT_MAP = {"train": "train", "val": "valid", "test": "test"}
@@ -106,7 +111,7 @@ class RDD2022Adapter(DatasetAdapter):
 def _convert_split(
     image_paths: list[Path], split_output_dir: Path, split_name: str
 ) -> None:
-    """Convert one YOLO split into a COCO split, dropping out-of-range class ids."""
+    """Convert one YOLO split into a COCO split, keeping the four scored classes."""
     split_output_dir.mkdir(parents=True, exist_ok=True)
 
     images: list[dict[str, Any]] = []
@@ -131,8 +136,12 @@ def _convert_split(
             continue
 
         for line in label_path.read_text(encoding="utf-8").splitlines():
+            source_id, _, box = line.strip().partition(" ")
+            if source_id not in _SOURCE_CLASS_IDS:
+                skipped_boxes += bool(source_id)
+                continue
             annotation = convert_yolo_label_line(
-                line,
+                f"{_SOURCE_CLASS_IDS[source_id]} {box}",
                 LabelConversionContext(
                     image_id=image_id,
                     annotation_id=annotation_id,
@@ -168,5 +177,5 @@ def _convert_split(
     )
     print(
         f"[{split_name}] {len(images)} images, {len(annotations)} boxes, "
-        f"skipped invalid boxes: {skipped_boxes}"
+        f"skipped boxes: {skipped_boxes}"
     )
