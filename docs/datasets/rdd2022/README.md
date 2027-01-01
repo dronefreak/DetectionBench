@@ -10,10 +10,10 @@ Computed from the canonical COCO layout produced by `detectionbench-prepare-coco
 
 | Split | Images | Instances | Instances / Image |
 | :--- | ---: | ---: | ---: |
-| train | 26,869 | 41,667 | 1.55 |
-| valid | 5,758 | 8,776 | 1.52 |
-| test | 5,758 | 8,724 | 1.52 |
-| **Total** | **38,385** | **59,167** | **1.54** |
+| train | 26,869 | 38,741 | 1.44 |
+| valid | 5,758 | 8,177 | 1.42 |
+| test | 5,758 | 8,088 | 1.40 |
+| **Total** | **38,385** | **55,006** | **1.43** |
 
 ## Class Distribution
 
@@ -21,10 +21,10 @@ Computed from the canonical COCO layout produced by `detectionbench-prepare-coco
 
 | Class | Instances | Share |
 | :--- | ---: | ---: |
-| longitudinal_crack | 26,016 | 44.0% |
-| transverse_crack | 11,830 | 20.0% |
-| pothole | 10,705 | 18.1% |
-| alligator_crack | 10,616 | 17.9% |
+| longitudinal_crack | 26,016 | 47.3% |
+| transverse_crack | 11,830 | 21.5% |
+| alligator_crack | 10,616 | 19.3% |
+| pothole | 6,544 | 11.9% |
 
 ## Per-Source Breakdown
 
@@ -34,8 +34,8 @@ Computed from the canonical COCO layout produced by `detectionbench-prepare-coco
 
 ## Bounding Box Geometry
 
-- Median box area: **1.73%** of image area (mean 4.95%)
-- Instances per image: mean **1.54**, median **1**, max **44**
+- Median box area: **1.43%** of image area (mean 4.23%)
+- Instances per image: mean **1.43**, median **1**, max **44**
 
 ## References
 

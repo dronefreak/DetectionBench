@@ -88,7 +88,7 @@ Any Ultralytics-registered YOLO or RT-DETR checkpoint name works out of the box 
 [^2]: No public test-set labels; train + validation only, evaluated on validation.
 [^3]: Train + val + test-dev (6,471 / 548 / 1,610); test-challenge has no public ground truth.
 [^4]: No official split; seeded 80/10/10.
-[^5]: Uses the `RDD_SPLIT` export's train/val/test split. The 5th source class (D50, "other") is dropped to the 4-class CRDDC2022 taxonomy.
+[^5]: Uses the `RDD_SPLIT` export's train/val/test split. The source class "other corruption" (id 3) is dropped to match the 4-class CRDDC2022 taxonomy; source id 4 is the pothole class.
 [^6]: Research use only, no redistribution grant: **no** Hugging Face mirror. Official test split; sequence-aware seeded validation split carved from train.
 [^7]: No stated license; re-annotates URPC contest data: **no** Hugging Face mirror. Seeded 15% validation slice carved from train.
 [^8]: Mirrored as `license: unknown`: the repo's GPL-3.0 file doesn't clearly cover the data, and part of the imagery is TerraSAR-X/TanDEM-X (DLR, scientific use). Official `test2017`; seeded 15% validation slice from `train2017`.
