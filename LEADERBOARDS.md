@@ -25,6 +25,15 @@ Curated comparison across DetectionBench's [v1 model shortlist](ROADMAP.md) only
 | 5 | YOLO11n | 98.87 | 83.27 | 98.76 | 96.69 | [dronefreak/brackish-yolo11n](https://huggingface.co/dronefreak/brackish-yolo11n) |
 | 6 | YOLO26m | 98.74 | 85.93 | 98.74 | 97.32 | [dronefreak/brackish-yolo26m](https://huggingface.co/dronefreak/brackish-yolo26m) |
 
+## DocLayNet
+
+| Rank | Model | mAP@50 | mAP@50-95 | Precision | Recall | HF Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | RF-DETR Medium | 91.1 | 75.94 | 91.44 | 87.33 | [dronefreak/doclaynet-rfdetr-medium](https://huggingface.co/dronefreak/doclaynet-rfdetr-medium) |
+| 2 | RF-DETR Small | 91.03 | 75.38 | 91.93 | 87.01 | [dronefreak/doclaynet-rfdetr-small](https://huggingface.co/dronefreak/doclaynet-rfdetr-small) |
+
+> Also published, outside the shortlist (mAP@50 / mAP@50-95): [RF-DETR Large](https://huggingface.co/dronefreak/doclaynet-rfdetr-large) (91.54 / 76.5)
+
 ## ExDark
 
 | Rank | Model | mAP@50 | mAP@50-95 | Precision | Recall | HF Model |
@@ -64,6 +73,22 @@ Curated comparison across DetectionBench's [v1 model shortlist](ROADMAP.md) only
 | 6 | RF-DETR Medium | 67.1 | 27.11 | 78.6 | 65.66 | [dronefreak/gwhd-rfdetr-medium](https://huggingface.co/dronefreak/gwhd-rfdetr-medium) |
 | 7 | RF-DETR Small | 64.51 | 26.12 | 77.6 | 63.61 | [dronefreak/gwhd-rfdetr-small](https://huggingface.co/dronefreak/gwhd-rfdetr-small) |
 | 8 | RF-DETR Nano | 53.82 | 19.65 | 72.52 | 53.64 | [dronefreak/gwhd-rfdetr-nano](https://huggingface.co/dronefreak/gwhd-rfdetr-nano) |
+
+## HIT-UAV
+
+| Rank | Model | mAP@50 | mAP@50-95 | Precision | Recall | HF Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | YOLO26m | 89.34 | 60.45 | 90.93 | 86.11 | [dronefreak/hituav-yolo26m](https://huggingface.co/dronefreak/hituav-yolo26m) |
+| 2 | RF-DETR Medium | 87.99 | 58.48 | 91.39 | 91.92 | [dronefreak/hituav-rfdetr-medium](https://huggingface.co/dronefreak/hituav-rfdetr-medium) |
+| 3 | YOLO26s | 87.76 | 58.63 | 87.77 | 83.47 | [dronefreak/hituav-yolo26s](https://huggingface.co/dronefreak/hituav-yolo26s) |
+| 4 | RF-DETR Small | 87.22 | 57.54 | 91.93 | 91.11 | [dronefreak/hituav-rfdetr-small](https://huggingface.co/dronefreak/hituav-rfdetr-small) |
+| 5 | YOLOv8s | 87.19 | 57.7 | 88.23 | 85.42 | [dronefreak/hituav-yolov8s](https://huggingface.co/dronefreak/hituav-yolov8s) |
+| 6 | YOLO11x | 86.85 | 58.34 | 90.76 | 84.32 | [dronefreak/hituav-yolo11x](https://huggingface.co/dronefreak/hituav-yolo11x) |
+| 7 | YOLOv8m | 86.55 | 57.38 | 90.2 | 86.22 | [dronefreak/hituav-yolov8m](https://huggingface.co/dronefreak/hituav-yolov8m) |
+| 8 | YOLO11n | 86.4 | 56.95 | 87.92 | 81.66 | [dronefreak/hituav-yolo11n](https://huggingface.co/dronefreak/hituav-yolo11n) |
+| 9 | RF-DETR Nano | 85.83 | 56.74 | 91.52 | 90.73 | [dronefreak/hituav-rfdetr-nano](https://huggingface.co/dronefreak/hituav-rfdetr-nano) |
+
+> Also published, outside the shortlist (mAP@50 / mAP@50-95): [RF-DETR Large](https://huggingface.co/dronefreak/hituav-rfdetr-large) (88.77 / 59.45), [YOLO26n](https://huggingface.co/dronefreak/hituav-yolo26n) (87.13 / 56.5), [YOLOv8n](https://huggingface.co/dronefreak/hituav-yolov8n) (86.86 / 57.94)
 
 ## HRP4K
 
@@ -111,6 +136,21 @@ Curated comparison across DetectionBench's [v1 model shortlist](ROADMAP.md) only
 | 5 | RF-DETR Nano | 98.93 | 91.63 | 99.66 | 99.81 | [dronefreak/pklot-rfdetr-nano](https://huggingface.co/dronefreak/pklot-rfdetr-nano) |
 | 6 | YOLOv8m | 98.41 | 95.4 | 99.55 | 97.67 | [dronefreak/pklot-yolov8m](https://huggingface.co/dronefreak/pklot-yolov8m) |
 
+## RarePlanes
+
+| Rank | Model | mAP@50 | mAP@50-95 | Precision | Recall | HF Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | RF-DETR Medium | 85.12 | 64.05 | 92.77 | 91.78 | [dronefreak/rareplanes-rfdetr-medium](https://huggingface.co/dronefreak/rareplanes-rfdetr-medium) |
+| 2 | RF-DETR Nano | 84.96 | 63.04 | 92.53 | 91.37 | [dronefreak/rareplanes-rfdetr-nano](https://huggingface.co/dronefreak/rareplanes-rfdetr-nano) |
+| 3 | RF-DETR Small | 84.48 | 61.02 | 91.12 | 92.57 | [dronefreak/rareplanes-rfdetr-small](https://huggingface.co/dronefreak/rareplanes-rfdetr-small) |
+| 4 | YOLO26s | 81.8 | 63.08 | 79.95 | 78.06 | [dronefreak/rareplanes-yolo26s](https://huggingface.co/dronefreak/rareplanes-yolo26s) |
+| 5 | YOLO26m | 75.02 | 62.47 | 76.4 | 73.39 | [dronefreak/rareplanes-yolo26m](https://huggingface.co/dronefreak/rareplanes-yolo26m) |
+| 6 | YOLOv8m | 74.53 | 62.21 | 69.03 | 75.81 | [dronefreak/rareplanes-yolov8m](https://huggingface.co/dronefreak/rareplanes-yolov8m) |
+| 7 | YOLOv8s | 68.08 | 55.7 | 68.87 | 67.88 | [dronefreak/rareplanes-yolov8s](https://huggingface.co/dronefreak/rareplanes-yolov8s) |
+| 8 | YOLO11n | 62.76 | 50.11 | 79.58 | 60.81 | [dronefreak/rareplanes-yolo11n](https://huggingface.co/dronefreak/rareplanes-yolo11n) |
+
+> Also published, outside the shortlist (mAP@50 / mAP@50-95): [RF-DETR Large](https://huggingface.co/dronefreak/rareplanes-rfdetr-large) (80.2 / 62.81), [YOLO26n](https://huggingface.co/dronefreak/rareplanes-yolo26n) (70.84 / 56.47), [YOLOv8n](https://huggingface.co/dronefreak/rareplanes-yolov8n) (65.56 / 52.92)
+
 ## RDD2022 Road Damage
 
 | Rank | Model | mAP@50 | mAP@50-95 | Precision | Recall | HF Model |
@@ -122,6 +162,8 @@ Curated comparison across DetectionBench's [v1 model shortlist](ROADMAP.md) only
 | 5 | YOLO26s | 61.27 | 33.3 | 64.42 | 57.13 | [dronefreak/rdd2022-yolo26s](https://huggingface.co/dronefreak/rdd2022-yolo26s) |
 | 6 | YOLO26m | 61.24 | 33.38 | 63.7 | 57.27 | [dronefreak/rdd2022-yolo26m](https://huggingface.co/dronefreak/rdd2022-yolo26m) |
 | 7 | RF-DETR Nano | 60.85 | 33.22 | 65.49 | 54.3 | [dronefreak/rdd2022-rfdetr-nano](https://huggingface.co/dronefreak/rdd2022-rfdetr-nano) |
+
+> These models were trained before 1 January 2027, when the `pothole` labels were wrong (they marked other road damage). They are being retrained on the corrected labels, so these scores will change.
 
 ## SeaDronesSee
 
